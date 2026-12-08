@@ -1,0 +1,177 @@
+{
+  "protocol": {
+    "workload": "single-image Fashion-MNIST inference with the distilled StudentCompactCNN",
+    "warmup_calls": 10,
+    "latency_repetitions": 100,
+    "seed": 42,
+    "conditions": "CPU, one PyTorch intra-op thread, laptop on AC power; IDE and other applications remained open, so background load may affect timings",
+    "test_images": 10000,
+    "batch_throughput_repetitions": 20
+  },
+  "cpu": {
+    "name": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "physical_cores": 14,
+    "logical_cores": 20,
+    "intel_ark_peak_note": "Intel lists 6 P-cores / 8 E-cores and 5.00/3.80 GHz turbo, not a direct FLOP/s value. Nominal P-core AVX2 FP32 estimate: 6 x 5 GHz x 32 FLOP/cycle = 960 GFLOP/s; AVX frequency and power limits make this an upper-bound estimate."
+  },
+  "single_image_latency": {
+    "p50_ms": 1.4009,
+    "p95_ms": 3.1989899999999993,
+    "p99_ms": 4.069284000000005,
+    "mean_ms": 1.6269390000000001,
+    "std_ms": 0.8874501252618497
+  },
+  "batch_throughput": [
+    {
+      "batch_size": 1,
+      "median_ms": 1.3207,
+      "throughput_images_s": 757.1742257893542
+    },
+    {
+      "batch_size": 2,
+      "median_ms": 2.5968,
+      "throughput_images_s": 770.1786814540974
+    },
+    {
+      "batch_size": 4,
+      "median_ms": 4.00955,
+      "throughput_images_s": 997.6181865795414
+    },
+    {
+      "batch_size": 8,
+      "median_ms": 4.0095,
+      "throughput_images_s": 1995.2612545205138
+    },
+    {
+      "batch_size": 16,
+      "median_ms": 7.26615,
+      "throughput_images_s": 2201.991425995885
+    },
+    {
+      "batch_size": 32,
+      "median_ms": 16.46075,
+      "throughput_images_s": 1944.0183466731467
+    },
+    {
+      "batch_size": 64,
+      "median_ms": 30.518749999999997,
+      "throughput_images_s": 2097.0714724554578
+    },
+    {
+      "batch_size": 128,
+      "median_ms": 47.859750000000005,
+      "throughput_images_s": 2674.481166324521
+    }
+  ],
+  "thread_scaling": [
+    {
+      "threads": 1,
+      "p50_ms_mean": 0.3547166666666666,
+      "p50_ms_std": 0.00135030860670193,
+      "speedup": 1.0,
+      "ideal_linear": 1.0
+    },
+    {
+      "threads": 2,
+      "p50_ms_mean": 0.4650833333333333,
+      "p50_ms_std": 0.1651176272641214,
+      "speedup": 0.76269485755241,
+      "ideal_linear": 2.0
+    },
+    {
+      "threads": 4,
+      "p50_ms_mean": 0.7932,
+      "p50_ms_std": 0.07297655445415333,
+      "speedup": 0.44719700790048744,
+      "ideal_linear": 4.0
+    },
+    {
+      "threads": 8,
+      "p50_ms_mean": 0.4730833333333333,
+      "p50_ms_std": 0.039694783452405076,
+      "speedup": 0.7497974282191298,
+      "ideal_linear": 8.0
+    },
+    {
+      "threads": 20,
+      "p50_ms_mean": 1.2522333333333335,
+      "p50_ms_std": 0.07491001824411297,
+      "speedup": 0.283267229217132,
+      "ideal_linear": 20.0
+    }
+  ],
+  "roofline": [
+    {
+      "workload": "matmul-128",
+      "size": 128,
+      "seconds": 0.00020080001559108496,
+      "achieved_gflops": 20.88796650564711
+    },
+    {
+      "workload": "matmul-256",
+      "size": 256,
+      "seconds": 0.0014442000538110733,
+      "achieved_gflops": 23.23392241362533
+    },
+    {
+      "workload": "matmul-512",
+      "size": 512,
+      "seconds": 0.011806000024080276,
+      "achieved_gflops": 22.737206119979824
+    },
+    {
+      "workload": "matmul-1024",
+      "size": 1024,
+      "seconds": 0.044209000072441995,
+      "achieved_gflops": 48.575711834266286
+    },
+    {
+      "workload": "matmul-2048",
+      "size": 2048,
+      "seconds": 0.34492340008728206,
+      "achieved_gflops": 49.80778103095549
+    },
+    {
+      "workload": "elementwise-add",
+      "size": 8000000,
+      "seconds": 0.013276000041514635,
+      "achieved_gflops": null,
+      "bandwidth_gb_s": 7.231093680310619
+    }
+  ],
+  "runtime_comparison": {
+    "pytorch_trial_p50_ms": [
+      0.49825,
+      0.55155,
+      0.46265
+    ],
+    "onnx_trial_p50_ms": [
+      0.1366,
+      0.15255000000000002,
+      0.12229999999999999
+    ],
+    "pytorch_mean_ms": 0.50415,
+    "onnx_mean_ms": 0.13715,
+    "difference_ms": 0.367,
+    "pooled_trial_variation_ms": 0.04723243059593694,
+    "difference_exceeds_run_variation": true
+  },
+  "carbon_estimates": {
+    "training": {
+      "energy_kwh": 0.0002894130549546185,
+      "cpu_energy_kwh": 0.0001937178639902009,
+      "emissions_kg": 0.00018326444996280317,
+      "tracker_emissions_kg": 0.00018326444996280317,
+      "workload_seconds": 16.39159960008692,
+      "status": "measured"
+    },
+    "inference": {
+      "energy_kwh": 0.00012512402754741186,
+      "cpu_energy_kwh": 7.674335887034735e-05,
+      "emissions_kg": 7.923203771579253e-05,
+      "tracker_emissions_kg": 7.923203771579253e-05,
+      "workload_seconds": 6.466715899994597,
+      "status": "measured"
+    }
+  }
+}

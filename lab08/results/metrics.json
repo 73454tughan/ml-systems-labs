@@ -1,0 +1,25 @@
+{
+  "milestone": "Lab 04 Adult Census data pipeline and trained baseline",
+  "dataset": "OpenML Adult, version 2",
+  "source_rows": 48842,
+  "train_rows_after_duplicate_removal": 34165,
+  "test_rows": 14653,
+  "split": {
+    "test_fraction": 0.3,
+    "stratified": true,
+    "random_state": 42
+  },
+  "baseline": "LogisticRegression with capital_net and hours_per_age",
+  "test_metrics": {
+    "accuracy": 0.858459018630997,
+    "f1": 0.6712111604311984,
+    "precision": 0.7555317630264097,
+    "recall": 0.6038220193953223
+  },
+  "trained_artifact": "adult_baseline_bundle.joblib",
+  "Lab04_pipeline_context": [
+    "../lab04/src/transformation.py",
+    "../lab04/results/preprocessor.joblib",
+    "../lab04/results/baseline_metrics.json"
+  ]
+}

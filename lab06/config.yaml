@@ -1,0 +1,16 @@
+seed: 42
+data_root: ../../data/fashion-mnist
+train_subset: 16000
+batch_size: 128
+epochs: 5
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+num_workers: 0
+profile_workers: [0, 1, 2, 4, 8]
+profile_batches: [32, 64, 128, 256, 512]
+profile_epochs: 5
+schedule_epochs: 10
+schedule_batch_size: 128
+schedule_learning_rate: 0.01
+checkpoint: results/resume_checkpoint.pt

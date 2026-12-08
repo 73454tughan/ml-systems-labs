@@ -1,0 +1,8 @@
+{
+  "reference_count": 5000,
+  "recent_count": 80,
+  "ks_p_value": 7.460960329767833e-34,
+  "psi": 1.7876079315374058,
+  "alert": true,
+  "policy": "Retrain review after drift alerts on 3 consecutive days or measured accuracy drop >5%."
+}

@@ -1,0 +1,6 @@
+{
+  "emulated_batch": 256,
+  "micro_batch": 64,
+  "accumulation_steps": 4,
+  "max_parameter_abs_difference": 7.450580596923828e-09
+}

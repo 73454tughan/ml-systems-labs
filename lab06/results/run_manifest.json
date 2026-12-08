@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "train_samples": 16000,
+  "test_samples": 10000,
+  "model": "TughanConvNet (Lab 03 best CNN)",
+  "data_root": "C:\\Users\\Tuan\\Desktop\\cihan and me otherlabs ml\\data\\fashion-mnist",
+  "individual_project_proposal": "left untouched per request"
+}

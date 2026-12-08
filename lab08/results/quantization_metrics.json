@@ -1,0 +1,81 @@
+{
+  "dataset": "Fashion-MNIST",
+  "test_samples": 10000,
+  "calibration_samples": 500,
+  "backend": "onednn",
+  "quantization_error": [
+    {
+      "bits": 8,
+      "per_tensor_mse": 8.25391907710582e-07,
+      "per_channel_mse": 4.3511488456715597e-07
+    },
+    {
+      "bits": 4,
+      "per_tensor_mse": 0.0002686247753445059,
+      "per_channel_mse": 0.00014129007468000054
+    },
+    {
+      "bits": 2,
+      "per_tensor_mse": 0.015782229602336884,
+      "per_channel_mse": 0.008134780451655388
+    }
+  ],
+  "variants": [
+    {
+      "variant": "baseline",
+      "accuracy": 0.892,
+      "latency_p50_ms": 0.8629,
+      "serialized_bytes": 4079896,
+      "backend": "fp32"
+    },
+    {
+      "variant": "pruned",
+      "accuracy": 0.9058,
+      "latency_p50_ms": 2.8517,
+      "serialized_bytes": 4079896,
+      "backend": "fp32"
+    },
+    {
+      "variant": "distilled",
+      "accuracy": 0.8841,
+      "latency_p50_ms": 0.37995,
+      "serialized_bytes": 444376,
+      "backend": "fp32"
+    },
+    {
+      "variant": "dynamic_quant",
+      "accuracy": 0.8919,
+      "latency_p50_ms": 1.9577,
+      "serialized_bytes": 1252940,
+      "backend": "onednn"
+    },
+    {
+      "variant": "static_quant",
+      "accuracy": 0.8922,
+      "latency_p50_ms": 0.6662,
+      "serialized_bytes": 1035517,
+      "backend": "onednn"
+    },
+    {
+      "variant": "pruned_plus_dynamic",
+      "accuracy": 0.9057,
+      "latency_p50_ms": 1.3144,
+      "serialized_bytes": 1252940,
+      "backend": "onednn"
+    },
+    {
+      "variant": "distilled_plus_dynamic",
+      "accuracy": 0.8842,
+      "latency_p50_ms": 0.8228500000000001,
+      "serialized_bytes": 161804,
+      "backend": "onednn"
+    }
+  ],
+  "deployment_model": "distilled FP32 StudentCompactCNN",
+  "deployment_accuracy": 0.8841,
+  "onnx_validation": {
+    "max_abs_difference": 2.86102294921875e-06,
+    "within_1e-4": true
+  },
+  "onnx_bytes": 437666
+}

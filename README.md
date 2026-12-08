@@ -42,3 +42,12 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 # Install strictly pinned dependencies
 pip install -r requirements.txt
 ```
+
+## 4. Later Laboratory Modules
+
+- **Lab 06:** YAML-driven training, MLflow runs, profiling, worker and batch-size studies, optimizer/scheduler comparison, gradient accumulation, and checkpoint resume. The individual project proposal is left untouched.
+- **Lab 08:** Manual tensor quantization, dynamic/static post-training quantization, model variant trade-offs, and ONNX parity checks.
+- **Lab 09:** Fixed-protocol latency and throughput benchmarks, CPU thread scaling, roofline-style measurements, CodeCarbon estimates, and ONNX Runtime comparison.
+- **Lab 10:** FastAPI inference, request summaries, drift alerts, regression/API tests, Locust load testing, and GitHub Actions.
+
+Each module follows the existing `labXX/src`, `labXX/results`, and `labXX/report.md` layout. See the `lab06`, `lab08`, `lab09`, and `lab10` directories for scripts and recorded evidence.

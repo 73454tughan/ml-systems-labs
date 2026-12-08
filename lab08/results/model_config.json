@@ -1,0 +1,6 @@
+{
+  "class": "StudentCompactCNN",
+  "module": "models",
+  "artifact": "deployment_model.pt",
+  "accuracy": 0.8841
+}

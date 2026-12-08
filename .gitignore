@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 data/
+lab06/mlruns/
+lab10/logs/
 .idea/
 .vscode/
 .DS_Store

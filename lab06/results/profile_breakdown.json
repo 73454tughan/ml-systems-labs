@@ -1,0 +1,8 @@
+{
+  "method": "wall-clock phase timing plus torch.profiler CPU trace",
+  "data_share": 0.5023487412194784,
+  "forward_share": 0.2200490560233189,
+  "backward_share": 0.2444054983096599,
+  "step_share": 0.03319670444754289,
+  "total_epoch_sec": 9.361588900675997
+}
